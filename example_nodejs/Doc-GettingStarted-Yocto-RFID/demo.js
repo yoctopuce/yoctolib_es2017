@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: svn_id $
+ *  $Id: demo.js 77071 2026-11-30 07:28:20Z seb $
  *
  *  An example that shows how to use a  Yocto-RFID
  *

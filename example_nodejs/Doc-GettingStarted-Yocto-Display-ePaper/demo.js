@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 58233 2023-12-04 10:57:58Z seb $
+ *  $Id: demo.js 77071 2026-11-30 07:28:20Z seb $
  *
  *  An example that shows how to use a  Yocto-Display
  *
