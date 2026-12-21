@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 58233 2023-12-04 10:57:58Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-PWM-Rx
  *
@@ -24,7 +24,8 @@ async function startDemo()
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if(await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: '+errmsg.msg);
@@ -55,11 +56,11 @@ async function refresh()
 {
     if (await pwm1.isOnline()) {
         console.log("PWM1 : " + (await pwm1.get_frequency()) + "Hz "
-                         + (await pwm1.get_dutyCycle()) + "% "
-                         + (await pwm1.get_pulseCounter()) +" pulse edges ");
+                    + (await pwm1.get_dutyCycle()) + "% "
+                    + (await pwm1.get_pulseCounter()) +" pulse edges ");
         console.log("PWM2 : " + (await pwm2.get_frequency()) + "Hz "
-                         + (await pwm2.get_dutyCycle()) + "% "
-                         + (await pwm2.get_pulseCounter()) + " pulse edges ");
+                    + (await pwm2.get_dutyCycle()) + "% "
+                    + (await pwm2.get_pulseCounter()) + " pulse edges ");
     } else {
         console.log('Module not connected');
     }

@@ -8,7 +8,8 @@ async function startDemo()
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) !== YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
@@ -41,7 +42,7 @@ async function startDemo()
     let coord = new Array(2*count);
     // precompute the "leds" position
     let ledwidth = (w / count);
-    for (let i=0 ; i<count ;i++)
+    for (let i=0 ; i<count ; i++)
     {
         coord[i] = i *ledwidth;
         coord[2*count-i-2] = coord[i] ;
@@ -56,7 +57,7 @@ async function startDemo()
     await disp.newSequence();
 
     // build one loop for recording
-    for (let i=0;i<framesCount;i++)
+    for (let i=0; i<framesCount; i++)
     {
         await l0.selectColorPen(0);
         await l0.drawBar(coord[(i+framesCount-1) % framesCount], h-1,coord[(i+framesCount-1) % framesCount]+ledwidth, h-4);

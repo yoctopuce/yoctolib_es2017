@@ -21,7 +21,8 @@ async function startDemo()
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) !== YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
@@ -56,7 +57,7 @@ async function startDemo()
     bytesPerLines = parseInt(w / 8);
     // display clean up
     await disp.resetAll();
-    for (let i=0;i<h*bytesPerLines;i++) data[i]=0;
+    for (let i=0; i<h*bytesPerLines; i++) data[i]=0;
     setTimeout(refresh, 20);
 }
 
@@ -70,8 +71,8 @@ async function refresh()
     let centerY =  targetY * (1-distance);
     max_iteration = parseInt(0.5+max_iteration  + Math.sqrt(zoom) );
     if (max_iteration>1500)  max_iteration = 1500;
-    for (let j=0 ;j< h; j++) {
-        for(let i=0 ;i< w; i++) {
+    for (let j=0 ; j< h; j++) {
+        for(let i=0 ; i< w; i++) {
             let x0 = (((i - w/2.0) / (w/8))/zoom)-centerX;
             let y0 = (((j - h/2.0) / (w/8))/zoom)-centerY;
             let x = 0;

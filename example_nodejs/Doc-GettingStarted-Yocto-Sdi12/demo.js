@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 72798 2026-04-20 06:43:30Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-SDI12
  *
@@ -25,14 +25,15 @@ async function startDemo() {
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
         return;
     }
 
-        // by default use any connected module suitable for the demo    //
+    // by default use any connected module suitable for the demo    //
     let anySdi12 = YSdi12Port.FirstSdi12Port();
     if(anySdi12) {
         let module = await anySdi12.module();
@@ -57,14 +58,14 @@ async function refresh() {
 
     if (await sdi12Port.isOnline()) {
         let sensorVal = await sdi12Port.readSensor(await singleSensor.get_sensorAddress(), 'M', 5000)
-        console.clear();
+                        console.clear();
         console.log('Sensor address : ' + await singleSensor.get_sensorAddress());
         for (let i = 0; i < sensorVal.length; i ++)
         {
             if (await singleSensor.get_measureCount() > 1)
             {
-                 console.log(await singleSensor.get_measureSymbol(i) + ' ' + sensorVal[i] + ' ' +
-                     await singleSensor.get_measureUnit(i) + ' ' + await singleSensor.get_measureDescription(i));
+                console.log(await singleSensor.get_measureSymbol(i) + ' ' + sensorVal[i] + ' ' +
+                            await singleSensor.get_measureUnit(i) + ' ' + await singleSensor.get_measureDescription(i));
             }
             else
             {

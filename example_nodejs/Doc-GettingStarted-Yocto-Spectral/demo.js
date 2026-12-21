@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 77071 2026-11-30 07:28:20Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-Spectral
  *
@@ -22,7 +22,8 @@ async function startDemo(args)
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if(await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: '+errmsg.msg);
@@ -48,10 +49,10 @@ async function startDemo(args)
 
         await colorSensor.set_workingMode(YColorSensor.WORKINGMODE_AUTO);
         await colorSensor.set_estimationModel(YColorSensor.ESTIMATIONMODEL_REFLECTION);
-        
+
         let color = await colorSensor.get_nearSimpleColor();
         let hex =  (await colorSensor.get_estimatedRGB()).toString(16);
-        
+
         console.log("Near color : " + color + "\n");
         console.log("RGB HEX : " + hex + "\n");
     } else {

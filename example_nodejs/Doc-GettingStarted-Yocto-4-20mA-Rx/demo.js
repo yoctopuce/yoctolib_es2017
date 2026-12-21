@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 58233 2023-12-04 10:57:58Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-4-20mA-Rx
  *
@@ -24,7 +24,8 @@ async function startDemo()
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if(await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: '+errmsg.msg);
@@ -55,9 +56,9 @@ async function refresh()
 {
     if (await sensor1.isOnline()) {
         console.log('Input 1: '+(await sensor1.get_currentValue())
-            + (await sensor1.get_unit()));
+                    + (await sensor1.get_unit()));
         console.log('Input 2: '+(await sensor2.get_currentValue())
-            + (await sensor2.get_unit()));
+                    + (await sensor2.get_unit()));
     } else {
         console.log('Module not connected');
     }

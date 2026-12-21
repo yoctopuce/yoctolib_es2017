@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 72798 2026-04-20 06:43:30Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-RS485
  *
@@ -27,7 +27,8 @@ async function startDemo() {
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
@@ -50,8 +51,8 @@ async function startDemo() {
     console.log('Using device ' + serial);
     serialPort = YSerialPort.FirstSerialPort();
     rl = readline.createInterface({
-        input: process.stdin,
-        output: process.stdout
+input: process.stdin,
+output: process.stdout
     });
     console.log('Please enter the MODBUS slave address (1...255)');
     console.log('Slave:');
@@ -61,53 +62,53 @@ async function startDemo() {
 async function handleInput(chunk) {
     var val = parseInt(chunk);
     switch (g_step) {
-        case 1:
-            if (val < 1 || val > 255) {
-                console.log("invalid slave number");
-            } else {
-                target.slave = val;
-                g_step++;
-                console.log("Slave = " + target.slave);
-                console.log("Please select a Coil No (>=1), Input Bit No (>=10001),");
-                console.log("Input Register No (>=30001) or Holding Register No (>=40001)");
-                console.log("No: ");
-            }
-            break;
-        case 2:
-            if (val < 1 || val >= 50000 || (val % 10000) == 0) {
-                console.log("invalid register number");
-            } else {
-                target.reg = val;
-                await printModbusValue(target.slave, target.reg);
-                g_step++;
-                console.log("Press ENTER to read again, Q to quit:");
-                if ((target.reg % 40000) < 10000) {
-                    console.log(" or enter a new value:");
-                }
-            }
-            break;
-        case 3:
-            if (chunk.charAt(0) == 'q' || chunk.charAt(0) == 'Q') {
-                await YAPI.FreeAPI();
-                rl.close();
-                break;
-            }
-            if (chunk.charAt(0) != 'r' && chunk.charAt(0) != 'R' && (target.reg % 40000) < 10000) {
-                if (target.reg >= 40001) {
-                    await serialPort.modbusWriteRegister(target.slave, target.reg - 40001, val);
-                } else {
-                    await serialPort.modbusWriteBit(target.slave, target.reg - 1, val);
-                }
-            }
+    case 1:
+        if (val < 1 || val > 255) {
+            console.log("invalid slave number");
+        } else {
+            target.slave = val;
+            g_step++;
+            console.log("Slave = " + target.slave);
+            console.log("Please select a Coil No (>=1), Input Bit No (>=10001),");
+            console.log("Input Register No (>=30001) or Holding Register No (>=40001)");
+            console.log("No: ");
+        }
+        break;
+    case 2:
+        if (val < 1 || val >= 50000 || (val % 10000) == 0) {
+            console.log("invalid register number");
+        } else {
+            target.reg = val;
             await printModbusValue(target.slave, target.reg);
-            console.log("Press R to read again, Q to quit");
+            g_step++;
+            console.log("Press ENTER to read again, Q to quit:");
             if ((target.reg % 40000) < 10000) {
-                console.log(" or enter a new value");
+                console.log(" or enter a new value:");
             }
-            console.log(": ");
+        }
+        break;
+    case 3:
+        if (chunk.charAt(0) == 'q' || chunk.charAt(0) == 'Q') {
+            await YAPI.FreeAPI();
+            rl.close();
             break;
-        default:
-            console.log('data: ' + chunk);
+        }
+        if (chunk.charAt(0) != 'r' && chunk.charAt(0) != 'R' && (target.reg % 40000) < 10000) {
+            if (target.reg >= 40001) {
+                await serialPort.modbusWriteRegister(target.slave, target.reg - 40001, val);
+            } else {
+                await serialPort.modbusWriteBit(target.slave, target.reg - 1, val);
+            }
+        }
+        await printModbusValue(target.slave, target.reg);
+        console.log("Press R to read again, Q to quit");
+        if ((target.reg % 40000) < 10000) {
+            console.log(" or enter a new value");
+        }
+        console.log(": ");
+        break;
+    default:
+        console.log('data: ' + chunk);
     }
 }
 

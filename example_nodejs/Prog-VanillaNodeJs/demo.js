@@ -13,7 +13,8 @@ function startDemo()
     .then(() => {
         return YAPI.DisableExceptions();
     }).then(() => {
-        // Setup the API to use the VirtualHub on local machine
+        // Access local USB devices through VirtualHub, which must be running on this machine.
+        // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
         return YAPI.RegisterHub('127.0.0.1', errmsg);
     }).then((res) => {
         if(res != YAPI.SUCCESS) {
@@ -26,7 +27,9 @@ function startDemo()
             // by default use any connected module suitable for the demo
             let anyInput = YAnButton.FirstAnButton();
             if(anyInput) {
-                return anyInput.module().then((module) => { return module.get_serialNumber(); });
+                return anyInput.module().then((module) => {
+                    return module.get_serialNumber();
+                });
             } else {
                 console.log('No Yocto-Knob connected, check cable');
                 process.exit(1);

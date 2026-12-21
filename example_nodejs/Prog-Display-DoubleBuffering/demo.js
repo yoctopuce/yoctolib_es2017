@@ -12,7 +12,8 @@ async function startDemo()
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) !== YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
@@ -78,11 +79,11 @@ async function refresh()
 {
     // we draw in the hidden layer
     await l1.clear();
-    for (let i=0 ;i< 3;i++) {
+    for (let i=0 ; i< 3; i++) {
         await recursiveLine(l1, centerX + radius * Math.cos(a + i * 2.094),
-            centerY + radius * Math.sin(a + i * 2.094),
-            centerX + radius * Math.cos(a + (i + 1) * 2.094),
-            centerY + radius * Math.sin(a + (i + 1) * 2.094), 2);
+                            centerY + radius * Math.sin(a + i * 2.094),
+                            centerX + radius * Math.cos(a + (i + 1) * 2.094),
+                            centerY + radius * Math.sin(a + (i + 1) * 2.094), 2);
     }
     // then we swap contents with the visible layer
     await disp.swapLayerContent(1,2);

@@ -1,6 +1,6 @@
 /*********************************************************************
  *
- *  $Id: demo.js 58233 2023-12-04 10:57:58Z seb $
+ *  $Id: demo.js 77661 2026-12-18 10:52:01Z seb $
  *
  *  An example that shows how to use a  Yocto-Motor-DC
  *
@@ -26,7 +26,8 @@ async function startDemo() {
     await YAPI.LogUnhandledPromiseRejections();
     await YAPI.DisableExceptions();
 
-    // Setup the API to use the VirtualHub on local machine
+    // Access local USB devices through VirtualHub, which must be running on this machine.
+    // If a password is set in VirtualHub, use "username:password@127.0.0.1" instead.
     let errmsg = new YErrorMsg();
     if (await YAPI.RegisterHub('127.0.0.1', errmsg) != YAPI.SUCCESS) {
         console.log('Cannot contact VirtualHub on 127.0.0.1: ' + errmsg.msg);
@@ -67,9 +68,9 @@ async function refresh() {
     if (await motor.isOnline()) {
         // display motor status
         console.log("Status=" + await motor.get_advertisedValue() + "  " +
-            "Voltage=" + await voltage.get_currentValue() + "V  " +
-            "Current=" + await current.get_currentValue() / 1000 + "A  " +
-            "Temp=" + await temperature.get_currentValue() + "deg C");
+                    "Voltage=" + await voltage.get_currentValue() + "V  " +
+                    "Current=" + await current.get_currentValue() / 1000 + "A  " +
+                    "Temp=" + await temperature.get_currentValue() + "deg C");
     } else {
         console.log('Module not connected');
     }
